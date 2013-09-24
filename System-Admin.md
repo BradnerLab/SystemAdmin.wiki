@@ -18,6 +18,5 @@ _Backups are not yet running -- below is the intended and incomplete configurati
 | /raider | /crusader/backup/rdiff-backup/raider |
 | /mnt/d0-0/share/bradnerlab/ | /crusader/backup/rdiff-backup/mnt/d0-0/share/bradnerlab/ |
 | /ifs/labs/bradner/ | /crusader/backup/rdiff-backup/ifs/labs/bradner/ |
-| | /crusader/backup/rdiff-backup |
 
 * background on rdiff-backup: http://www.backupcentral.com/wiki/index.php/Rdiff-backup
