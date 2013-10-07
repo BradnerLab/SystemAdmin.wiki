@@ -1,3 +1,11 @@
+### Gmail
+* dfbradnerlab@gmail.com
+** email address for sending email from TOD (e.g. for Jenkins)
+** ask jdimatteo@gmail.com if you would like the password
+* bradnerlab-systemadmin@googlegroups.com
+** email group for receiving email (e.g. if a backup fails, it will email this group, which will result in emails being sent to one or more individuals responsible for system admin)
+** email jdimatteo@gmail.com if you would like to be added to the group
+
 ### Jenkins
 * install documented at [misc-2](https://github.com/jdimatteo/misc/issues/2)
 * ssh tunneling (great for remote system admin) example:
