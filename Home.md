@@ -21,10 +21,9 @@
 
 ### Backups
 
-* summary:
-    * weekly rdiff-backup incremental backups to /crusader
-        * starts 3 AM every Saturday, run by Jenkins: http://127.0.0.1:9001/jenkins/job/Backup_TOD/
-        * error emails sent to bradnerlab-systemadmin@googlegroups.com
+* summary: weekly rdiff-backup incremental backups to /crusader
+    * starts 3 AM every Saturday, run by Jenkins: http://127.0.0.1:9001/jenkins/job/Backup_TOD/
+    * error emails sent to bradnerlab-systemadmin@googlegroups.com
 
 | TOD Path | Backup Path |
 | --- | --- |
@@ -39,7 +38,7 @@
 * mysql backup with automysqlbackup
     * backups up all mysql databases (as listed by "SHOW DATABASES") to /crusader/backup/automysqlbackup/
     * background on automysqlbackup: http://sourceforge.net/projects/automysqlbackup/
-    * installation notes (note that I disabled the cron job)
+    * installation notes (note that I disabled the cron job, and later removed the performance_schema table to resolve an error as described [here](http://askubuntu.com/questions/134670/how-do-i-stop-automysqlbackup-throwing-lock-tables-error))
 ```bash
 root@tod:~# apt-get install automysqlbackup
 root@tod:~# cp /etc/default/automysqlbackup gunk/
