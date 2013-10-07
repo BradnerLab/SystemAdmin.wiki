@@ -24,10 +24,8 @@
 * weekly rdiff-backup incremental backups to /crusader
     * starts 3 AM every Saturday, run by Jenkins: http://127.0.0.1:9001/jenkins/job/Backup_TOD/
     * error emails sent to bradnerlab-systemadmin@googlegroups.com
-* TODO:
-    * mysql backup
-        * probably will use [automysqlbackup](http://sourceforge.net/projects/automysqlbackup/) to backup to crusader directly (e.g. table foo backed up to /crusader/backup/automysqlbackup/foo.tar.gz) with last 5 backups stored as well
-* backed up file paths:
+* rdiff-backup
+    * backed up file paths:
 
 | TOD Path | Backup Path |
 | --- | --- |
@@ -37,7 +35,26 @@
 | /ifs/labs/bradner/ | /crusader/backup/rdiff-backup/ifs/labs/bradner/ |
 | / --exclude /proc --exclude /sys --exclude /tmp --exclude /media --exclude /ark --exclude /raider --exclude /mnt --exclude /ifs --exclude /crusader | /crusader/backup/rdiff-backup/root_directory/ |
 
-* background on rdiff-backup: http://www.backupcentral.com/wiki/index.php/Rdiff-backup
+    * background on rdiff-backup: http://www.backupcentral.com/wiki/index.php/Rdiff-backup
+* mysql backup
+    * backups up all mysql databases (as listed by "SHOW DATABASES") to /crusader/backup/automysqlbackup/
+    * background on automysqlbackup: http://sourceforge.net/projects/automysqlbackup/
+    * installation notes (note that I disabled the cron job)
+````
+root@tod:~# apt-get install automysqlbackup
+root@tod:~# cp /etc/default/automysqlbackup gunk/
+root@tod:~# vim /etc/default/automysqlbackup
+root@tod:~# diff gunk/automysqlbackup /etc/default/automysqlbackup 
+31c31
+< BACKUPDIR="/var/lib/automysqlbackup"
+---
+> BACKUPDIR="/crusader/backup/automysqlbackup"
+39c39
+< MAILCONTENT="quiet"
+---
+> MAILCONTENT="stdout"
+root@tod:~# mv /etc/cron.daily/automysqlbackup gunk/
+````
 * the actual commands to do the backups are in scripts in /root/backup-scripts, which the Jenkins user has sudo access to 
 * note that Charles suggested that /crusader has good physical security, so this should be secure enough without encryption
 * TODO: there should also be a job run monthly to transfer a backup to Amazon glacier, probably using duplicity
