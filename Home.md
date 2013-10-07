@@ -61,8 +61,8 @@ root@tod:~# mv /etc/cron.daily/automysqlbackup gunk/
 * TODO: ask Charles to try changing the NFS configuration so that TOD file permissions are maintained
     * e.g. instructions at http://www.synology.com/support/tutorials_show.php?q_id=566&lang=enu indicate that the right option would be "No Mapping" for the "Root Squash" field on the "Edit NFS privileges" page
     * this would improve two things
-        # restores would be easier, because you could just use cp instead of "rdiff-backup -r now"
-        # we could prevent TOD users from reading files they shouldn't have access to (since the permissions are currently just 777 nobody:nogroup)
+        1. restores would be easier, because you could just use cp instead of "rdiff-backup -r now"
+        2. we could prevent TOD users from reading files they shouldn't have access to (since the permissions are currently just 777 nobody:nogroup)
              * another option to get this benefit is to just move /crusader into a subdirectory that only root has access to
 * TODO: schedule restore drills to verify integrity of backups
 
