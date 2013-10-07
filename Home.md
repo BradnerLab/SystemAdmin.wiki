@@ -41,3 +41,7 @@
 * the actual commands to do the backups are in scripts in /root/backup-scripts, which the Jenkins user has sudo access to 
 * note that Charles suggested that /crusader has good physical security, so this should be secure enough without encryption
 * TODO: there should also be a job run monthly to transfer a backup to Amazon glacier, probably using duplicity
+
+### Misc.
+* some apt-get installed software (this isn't intended to be a complete list)
+** automysqlbackup
