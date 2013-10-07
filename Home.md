@@ -59,6 +59,8 @@ root@tod:~# mv /etc/cron.daily/automysqlbackup gunk/
 * note that Charles suggested that /crusader has good physical security, so this should be secure enough without encryption
 * TODO: there should also be a job run monthly to transfer a backup to Amazon glacier, probably using duplicity
 * TODO: ask Charles if he would prefer a daily backup -- I think this would make more sense then a weekly backup, since the backups are incremental and reasonably fast
+* TODO: ask Charles to try changing the NFS configuration so that TOD file permissions are maintained
+    * e.g. instructions at http://www.synology.com/support/tutorials_show.php?q_id=566&lang=enu indicate that the right option would be "No Mapping" for the "Root Squash" field on the "Edit NFS privileges" page
 
 ### Misc.
 * some apt-get installed software (this isn't intended to be a complete list)
