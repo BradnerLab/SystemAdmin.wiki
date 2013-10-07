@@ -14,7 +14,7 @@
 * only the bradneradmin user currently has permission to create/configure jobs
 * the jenkins user has sudo permission to run some backup scripts in /root/backup-scripts/
     * the jenkins user should still be safe to use for other jobs, and it would be fine to allow any authenticated user access to configure/create jenkins jobs
-        * I was careful to NOT allow the jenkins user to run arbitrary backup commands (which would allow a user to backup files they don't have access to to arbitrary locations, or restore files they wouldn't normally have access to)
+        * configuration is carefully setup to NOT allow the jenkins user to run arbitrary backup commands (which would allow a user to backup files they don't have access to to arbitrary locations, or restore files they wouldn't normally have access to)
 
 ### Backups
 
