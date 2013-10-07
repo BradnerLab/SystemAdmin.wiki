@@ -2,10 +2,9 @@
 * dfbradnerlab@gmail.com
     * email address for sending email from TOD (e.g. for Jenkins)
     * ask jdimatteo@gmail.com if you would like the password
-* bradnerlab-systemadmin@googlegroups.com
-    * email group for receiving email (e.g. if a backup fails, it will email this group, which will result in emails being sent to one or more individuals responsible for system admin)
-    * email jdimatteo@gmail.com if you would like to be added to the group
-    * TODO: add Charles to this list
+* email list: bradnerlab-systemadmin@googlegroups.com
+    * email list for receiving email (e.g. if a backup fails, it will email this group, which will result in emails being sent to one or more individuals responsible for system admin)
+    * follow the instructions here to request being added to this list: https://groups.google.com/forum/?hl=en#!forum/bradnerlab-systemadminemail jdimatteo@gmail.com if you would like to be added to the group
 
 ### Jenkins
 * http://tod.dfci.harvard.edu/jenkins
@@ -56,7 +55,6 @@ root@tod:~# mv /etc/cron.daily/automysqlbackup gunk/
 ```
 * the actual commands to do the backups are in scripts in /root/backup-scripts, which the Jenkins user has sudo access to 
 * note that Charles suggested that /crusader has good physical security, so this should be secure enough without encryption
-* TODO: there should also be a job run monthly to transfer a backup to Amazon glacier, probably using duplicity
 * TODO: ask Charles if he would prefer a daily backup -- I think this would make more sense then a weekly backup, since the backups are incremental and reasonably fast
 * TODO: ask Charles to try changing the NFS configuration so that TOD file permissions are maintained
     * e.g. instructions at http://www.synology.com/support/tutorials_show.php?q_id=566&lang=enu indicate that the right option would be "No Mapping" for the "Root Squash" field on the "Edit NFS privileges" page
