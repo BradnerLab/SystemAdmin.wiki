@@ -5,6 +5,7 @@
 * bradnerlab-systemadmin@googlegroups.com
     * email group for receiving email (e.g. if a backup fails, it will email this group, which will result in emails being sent to one or more individuals responsible for system admin)
     * email jdimatteo@gmail.com if you would like to be added to the group
+    * TODO: add Charles to this list
 
 ### Jenkins
 * http://tod.dfci.harvard.edu/jenkins
