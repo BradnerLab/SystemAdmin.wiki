@@ -60,6 +60,7 @@ root@tod:~# mv /etc/cron.daily/automysqlbackup gunk/
 * TODO: ask Charles if he would prefer a daily backup -- I think this would make more sense then a weekly backup, since the backups are incremental and reasonably fast
 * TODO: ask Charles to try changing the NFS configuration so that TOD file permissions are maintained
     * e.g. instructions at http://www.synology.com/support/tutorials_show.php?q_id=566&lang=enu indicate that the right option would be "No Mapping" for the "Root Squash" field on the "Edit NFS privileges" page
+* TODO: schedule restore drills to verify integrity of backups
 
 ### Misc.
 * some apt-get installed software (this isn't intended to be a complete list)
