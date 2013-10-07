@@ -21,7 +21,7 @@
 ### Backups
 
 * summary: weekly rdiff-backup incremental backups to /crusader
-    * starts 3 AM every Saturday, run by Jenkins: http://127.0.0.1:9001/jenkins/job/Backup_TOD/
+    * starts 3 AM every Saturday, run by Jenkins: http://127.0.0.1:9001/jenkins/job/Backup_TOD/ (only viewable by the bradneradmin Jenkins user)
     * error emails sent to bradnerlab-systemadmin@googlegroups.com
 
 | TOD Path | Backup Path |
