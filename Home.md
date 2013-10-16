@@ -20,8 +20,8 @@
 
 ### Backups
 
-* summary: weekly rdiff-backup incremental backups to /crusader
-    * starts 3 AM every Saturday, run by Jenkins: http://tod.dfci.harvard.edu/jenkins/job/Backup_TOD/ (only viewable by the bradneradmin Jenkins user)
+* summary: roughly every 48 hours rdiff-backup incremental backups to /crusader
+    * starts 3 AM every Tuesday, Thursday, and Saturday, run by Jenkins: http://tod.dfci.harvard.edu/jenkins/job/Backup_TOD/ (only viewable by the bradneradmin Jenkins user)
     * error emails sent to bradnerlab-systemadmin@googlegroups.com
 
 | TOD Path | Backup Path |
