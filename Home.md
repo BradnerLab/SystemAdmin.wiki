@@ -55,6 +55,8 @@ root@tod:~# mv /etc/cron.daily/automysqlbackup gunk/
 ```
 * the actual commands to do the backups are in scripts in /root/backup-scripts, which the Jenkins user has sudo access to 
 * note that Charles suggested that /crusader has good physical security, so this should be secure enough without encryption
+* Common Errors
+    * "UpdateError" - this is a recoverable error, effecting just a single file that failed to be backed up because it was being modified during the backup.  See http://rdiff-backup.stanford.edu/error_policy.html for more info.  Usually no action needs to be taken, since all other files were backed up correctly and this single file will probably be backed up successfully during the next backup.
 * TODO: schedule restore drills to verify integrity of backups
 
 ### Misc.
