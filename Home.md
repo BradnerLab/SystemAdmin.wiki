@@ -59,6 +59,71 @@ root@tod:~# mv /etc/cron.daily/automysqlbackup gunk/
 * TODO: schedule restore drills to verify integrity of backups
 
 ### Misc.
-* some apt-get installed software (this isn't intended to be a complete list)
+* some apt-get installed software on TOD (this isn't intended to be a complete list)
     * automysqlbackup
     * realpath
+* TOD hardware
+    * 32 physical CPU cores running at 1.4 GHz (64 hyperthreading cores)
+        * AMD Opteron(TM) Processor 6272
+        * 4 CPUs, each with 8 cores, each with two threads
+````
+jdm@tod:~$ lscpu
+Architecture:          x86_64
+CPU op-mode(s):        32-bit, 64-bit
+Byte Order:            Little Endian
+CPU(s):                64
+On-line CPU(s) list:   0-63
+Thread(s) per core:    2
+Core(s) per socket:    8
+Socket(s):             4
+NUMA node(s):          1
+Vendor ID:             AuthenticAMD
+CPU family:            21
+Model:                 1
+Stepping:              2
+CPU MHz:               1400.000
+BogoMIPS:              4200.16
+Virtualization:        AMD-V
+L1d cache:             16K
+L1i cache:             64K
+L2 cache:              2048K
+L3 cache:              6144K
+NUMA node0 CPU(s):     0-15
+dm@tod:~$ cat /proc/cpuinfo
+processor	: 0
+vendor_id	: AuthenticAMD
+cpu family	: 21
+model		: 1
+model name	: AMD Opteron(TM) Processor 6272                 
+stepping	: 2
+microcode	: 0x600063d
+cpu MHz		: 1400.000
+cache size	: 2048 KB
+physical id	: 0
+siblings	: 16
+core id		: 0
+cpu cores	: 8
+apicid		: 32
+initial apicid	: 0
+fpu		: yes
+fpu_exception	: yes
+cpuid level	: 13
+wp		: yes
+flags		: fpu vme de pse tsc msr pae mce cx8 apic sep mtrr pge mca cmov pat pse36 clflush mmx fxsr sse sse2 ht syscall nx mmxext fxsr_opt pdpe1gb rdtscp lm constant_tsc rep_good nopl nonstop_tsc extd_apicid amd_dcm aperfmperf pni pclmulqdq monitor ssse3 cx16 sse4_1 sse4_2 popcnt aes xsave avx lahf_lm cmp_legacy svm extapic cr8_legacy abm sse4a misalignsse 3dnowprefetch osvw ibs xop skinit wdt lwp fma4 nodeid_msr topoext perfctr_core arat cpb hw_pstate npt lbrv svm_lock nrip_save tsc_scale vmcb_clean flushbyasid decodeassists pausefilter pfthreshold
+bogomips	: 4199.82
+TLB size	: 1536 4K pages
+clflush size	: 64
+cache_alignment	: 64
+address sizes	: 48 bits physical, 48 bits virtual
+power management: ts ttp tm 100mhzsteps hwpstate cpb
+...
+````
+    * about 128 GB of RAM:
+````
+jdm@tod:~$ free -g
+             total       used       free     shared    buffers     cached
+Mem:           125        123          2          0          0        121
+-/+ buffers/cache:          2        123
+Swap:          127          0        127
+jdm@tod:~$ 
+````
