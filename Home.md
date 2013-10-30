@@ -61,3 +61,4 @@ root@tod:~# mv /etc/cron.daily/automysqlbackup gunk/
 ### Misc.
 * some apt-get installed software (this isn't intended to be a complete list)
     * automysqlbackup
+    * realpath
