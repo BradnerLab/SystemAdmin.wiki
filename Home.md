@@ -66,7 +66,7 @@ root@tod:~# mv /etc/cron.daily/automysqlbackup gunk/
     * 32 physical CPU cores running at 1.4 GHz (64 hyperthreading cores)
         * AMD Opteron(TM) Processor 6272
         * 4 CPUs, each with 8 cores, each with two threads
-````
+```
 jdm@tod:~$ lscpu
 Architecture:          x86_64
 CPU op-mode(s):        32-bit, 64-bit
@@ -117,13 +117,13 @@ cache_alignment	: 64
 address sizes	: 48 bits physical, 48 bits virtual
 power management: ts ttp tm 100mhzsteps hwpstate cpb
 ...
-````
+```
     * about 128 GB of RAM:
-````
+```
 jdm@tod:~$ free -g
              total       used       free     shared    buffers     cached
 Mem:           125        123          2          0          0        121
 -/+ buffers/cache:          2        123
 Swap:          127          0        127
 jdm@tod:~$ 
-````
+```
