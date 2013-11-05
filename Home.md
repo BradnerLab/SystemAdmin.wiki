@@ -62,6 +62,7 @@ root@tod:~# mv /etc/cron.daily/automysqlbackup gunk/
 * some apt-get installed software on TOD (this isn't intended to be a complete list)
     * automysqlbackup
     * realpath
+    * iotop
 * TOD hardware
     * 32 physical CPU cores running at 1.4 GHz (64 hyperthreading cores)
         * AMD Opteron(TM) Processor 6272
