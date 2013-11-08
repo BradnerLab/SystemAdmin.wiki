@@ -67,6 +67,7 @@ root@tod:~# mv /etc/cron.daily/automysqlbackup gunk/
     * redis
     * sphinx
     * bokeh
+    * requests
 * nice bash checker:
     * http://www.shellcheck.net/#
 * TOD hardware
