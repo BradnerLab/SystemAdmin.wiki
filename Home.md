@@ -63,6 +63,10 @@ root@tod:~# mv /etc/cron.daily/automysqlbackup gunk/
     * automysqlbackup
     * realpath
     * iotop
+* some python packages installed with easy_install:
+    * redis
+    * sphinx
+    * bokeh
 * nice bash checker:
     * http://www.shellcheck.net/#
 * TOD hardware
