@@ -34,8 +34,21 @@
 * above file paths backed up with rdiff-backup
     * background: http://www.backupcentral.com/wiki/index.php/Rdiff-backup
 * mysql backup with automysqlbackup
-    * backups up all mysql databases (as listed by "SHOW DATABASES") to /crusader/backup/automysqlbackup/
-    * background on automysqlbackup: http://sourceforge.net/projects/automysqlbackup/
+    * backups up all mysql databases (as listed by "SHOW DATABASES") to **/crusader/backup/automysqlbackup/**
+    * example restore commands
+        1. copy backup to server that we want to restore to (can be TOD, but note that it will overwrite any tables being restored)
+```none
+jdm@tod:/crusader/backup/automysqlbackup/daily$ sudo scp meta_analysis/meta_analysis_2013-11-07_03h01m.Thursday.sql.gz jdimatteo@173.61.52.8:/Users/jdimatteo/DanaFarber/copied_from_tod/
+```
+        2. unzip, and [load in via mysql command](http://www.howtoforge.com/faq/6_4_en.html)
+```none
+jd-mba:copied_from_tod jdimatteo$ gunzip meta_analysis_2013-11-07_03h01m.Thursday.sql.gz
+jd-mba:copied_from_tod jdimatteo$ mysql -uroot meta_analysis < meta_analysis_2013-11-07_03h01m.Thursday.sql
+jd-mba:copied_from_tod jdimatteo$
+```
+    * background on automysqlbackup:
+        * http://sourceforge.net/projects/automysqlbackup/
+        * http://www.howtoforge.com/creating-mysql-backups-with-automysqlbackup
     * installation notes (note that I disabled the cron job, and later removed the performance_schema table to resolve an error as described [here](http://askubuntu.com/questions/134670/how-do-i-stop-automysqlbackup-throwing-lock-tables-error))
 ```bash
 root@tod:~# apt-get install automysqlbackup
