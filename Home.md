@@ -84,6 +84,30 @@ root@tod:~# mv /etc/cron.daily/automysqlbackup gunk/
 * nice bash checker:
     * http://www.shellcheck.net/#
 * TOD hardware
+    * [Supermicro H8QG6 Motherboard](http://www.supermicro.com/Aplus/motherboard/Opteron6100/SR56x0/H8QG6-F.cfm)
+```none
+jdm@tod:~/Gunk/speedtest-cli$ sudo dmidecode -t 2
+[sudo] password for jdm: 
+# dmidecode 2.11
+SMBIOS 2.6 present.
+
+Handle 0x0002, DMI type 2, 15 bytes
+Base Board Information
+        Manufacturer: Supermicro
+        Product Name: H8QG6
+        Version: 1234567890
+        Serial Number: WM135S600672
+        Asset Tag: 1234567890
+        Features:
+                Board is a hosting board
+                Board is replaceable
+        Location In Chassis: 1234567890
+        Chassis Handle: 0x0003
+        Type: Motherboard
+        Contained Object Handles: 0
+
+jdm@tod:~/Gunk/speedtest-cli$ 
+```
     * 32 physical CPU cores running at 1.4 GHz (64 hyperthreading cores)
         * AMD Opteron(TM) Processor 6272
         * 4 CPUs, each with 8 cores, each with two threads
