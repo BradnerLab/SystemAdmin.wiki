@@ -108,9 +108,10 @@ Base Board Information
 
 jdm@tod:~/Gunk/speedtest-cli$ 
 ```
-    * 32 physical CPU cores running at 1.4 GHz (64 hyperthreading cores)
+    * 32 physical CPU cores running at 2.1 GHz (64 hyperthreading cores)
         * AMD Opteron(TM) Processor 6272
         * 4 CPUs, each with 8 cores, each with two threads
+        * cpu scales speed down when low load
 ```bash
 jdm@tod:~$ lscpu
 Architecture:          x86_64
