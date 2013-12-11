@@ -1,4 +1,4 @@
-### Gmail
+## Gmail
 * dfbradnerlab@gmail.com
     * email address for sending email from TOD (e.g. for Jenkins)
     * ask jdimatteo@gmail.com if you would like the password
@@ -6,7 +6,7 @@
     * email list for receiving email (e.g. if a backup fails, it will email this group, which will result in emails being sent to one or more individuals responsible for system admin)
     * follow the instructions here to request being added to this list: https://groups.google.com/forum/?hl=en#!forum/bradnerlab-systemadminemail jdimatteo@gmail.com if you would like to be added to the group
 
-### Jenkins
+## Jenkins
 * http://tod.dfci.harvard.edu/jenkins
     * install documented at [misc-2](https://github.com/jdimatteo/misc/issues/2)
 * tip: use for remote system admin, e.g.
@@ -18,7 +18,8 @@
         * configuration is carefully setup to NOT allow the jenkins user to run arbitrary backup commands (which would allow a user to backup files they don't have access to to arbitrary locations, or restore files they wouldn't normally have access to)
 * dfbradnerlab@gmail.com email used for sending messages
 
-### Backups
+## Backups
+### Backups Overview
 
 * summary: roughly every 48 hours rdiff-backup incremental backups to /crusader
     * starts 3 AM every Tuesday, Thursday, and Saturday, run by Jenkins: http://tod.dfci.harvard.edu/jenkins/job/Backup_TOD/ (only viewable by the bradneradmin Jenkins user)
@@ -71,7 +72,9 @@ root@tod:~# mv /etc/cron.daily/automysqlbackup gunk/
     * "UpdateError" - this is a recoverable error, effecting just a single file that failed to be backed up because it was being modified during the backup.  See http://rdiff-backup.stanford.edu/error_policy.html for more info.  Usually no action needs to be taken, since all other files were backed up correctly and this single file will probably be backed up successfully during the next backup.
 * TODO: schedule restore drills to verify integrity of backups
 
-### Misc.
+### Backups - Sample Adding An Additional Filesystem to Be Backed Up
+
+## Misc.
 * some apt-get installed software on TOD (this isn't intended to be a complete list)
     * automysqlbackup
     * realpath
