@@ -137,7 +137,7 @@ root@tod:~#
 * How do I disable or delete a backup job?
     * To disable, log into [Jenkins](http://tod.dfci.harvard.edu/jenkins) as the bradneradmin user, select the backup job you'd like to disable, and click the "Disable Project" button on the right, e.g.
 ![DisableOrDelete](http://jdimatteo.github.io/images/DisableOrDelete.png)
-    * To delete, log click the "Delete Project" button on the left instead.  You can't undelete a Jenkins job, so you may want to just disable a job instead of deleting it.  If you do delete the job, you might want to also delete any associated backup scripts on TOD in /root/backup-scripts/ and remove the special sudo privileges given to Jenkins to run any deleted scripts.
+    * To delete, click the "Delete Project" button on the left.  You can't undelete a Jenkins job, so you may want to just disable a job instead of deleting it.  If you do delete the job, you might want to also delete any associated backup scripts on TOD in /root/backup-scripts/ and remove the special sudo privileges given to Jenkins to run any deleted scripts.
 
 ### Backups - Open Issues
 
