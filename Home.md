@@ -29,8 +29,8 @@
 | TOD Path | Backup Path |
 | --- | --- |
 | /ark | /crusader/backup/rdiff-backup/ark/ |
-| /mnt/d0-0/share/bradnerlab/ | /crusader/backup/rdiff-backup/mnt/d0-0/share/bradnerlab/ |
-| /ifs/labs/bradner/ | /crusader/backup/rdiff-backup/ifs/labs/bradner/ |
+| ~~/mnt/d0-0/share/bradnerlab/~~ | ~~/crusader/backup/rdiff-backup/mnt/d0-0/share/bradnerlab/~~ (disabled) |
+| ~~/ifs/labs/bradner/~~ | ~~/crusader/backup/rdiff-backup/ifs/labs/bradner/~~ (disabled) |
 | /grail | | /crusader/backup/rdiff-backup/grail |
 | / --exclude /proc --exclude /sys --exclude /tmp --exclude /media --exclude /ark --exclude /raider --exclude /mnt --exclude /ifs --exclude /crusader | /crusader/backup/rdiff-backup/root_directory/ |
 
