@@ -31,6 +31,7 @@
 | /ark | /crusader/backup/rdiff-backup/ark/ |
 | /mnt/d0-0/share/bradnerlab/ | /crusader/backup/rdiff-backup/mnt/d0-0/share/bradnerlab/ |
 | /ifs/labs/bradner/ | /crusader/backup/rdiff-backup/ifs/labs/bradner/ |
+| /grail | | /crusader/backup/rdiff-backup/grail |
 | / --exclude /proc --exclude /sys --exclude /tmp --exclude /media --exclude /ark --exclude /raider --exclude /mnt --exclude /ifs --exclude /crusader | /crusader/backup/rdiff-backup/root_directory/ |
 
 * above file paths backed up with rdiff-backup
@@ -83,8 +84,9 @@ Note that this example shows how to add an additional filesystem to be backed up
 ![BuildTriggers](http://jdimatteo.github.io/images/BuildTriggers.png)
 5. Scroll to the "Build" section, and replace the command to run the actual backup script (e.g. changing "sudo /root/backup-scripts/backup-ark.sh" to "sudo /root/backup-scripts/backup-grail.sh".  This script needs to be manually created on TOD and the jenkins user needs to be given explicit permission to run them as root, e.g.
 ```none
-jdm@tod:~$ sudo bash
-[sudo] password for jdm:
+jdm@tod:~$ sudo su
+[sudo] password for jdm: 
+root@tod:/ark/home/jdm# cd
 root@tod:~# cat /root/backup-scripts/backup-ark.sh
 #!/bin/bash
 
@@ -126,6 +128,7 @@ root@tod:~#
 ![Save](http://jdimatteo.github.io/images/Save.png)
 9. Review the Jenkins "Console Output" and check the backup directory to verify things look right
 10. Note that the job will now automatically run in the future whenever "Backup_TOD" runs
+11. Add a row to the [Backups - Overview](https://github.com/BradnerLab/SystemAdmin/wiki#backups---overview) table on this wiki to document the backup
 
 ### Backups - FAQ
 
