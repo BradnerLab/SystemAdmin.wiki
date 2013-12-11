@@ -19,7 +19,8 @@
 * dfbradnerlab@gmail.com email used for sending messages
 
 ## Backups
-### Backups Overview
+
+### Backups - Overview
 
 * summary: roughly every 48 hours rdiff-backup incremental backups to /crusader
     * starts 3 AM every Tuesday, Thursday, and Saturday, run by Jenkins: http://tod.dfci.harvard.edu/jenkins/job/Backup_TOD/ (only viewable by the bradneradmin Jenkins user)
@@ -68,11 +69,17 @@ root@tod:~# mv /etc/cron.daily/automysqlbackup gunk/
 ```
 * the actual commands to do the backups are in scripts in /root/backup-scripts, which the Jenkins user has sudo access to 
 * note that Charles suggested that /crusader has good physical security, so this should be secure enough without encryption
-* Common Errors
-    * "UpdateError" - this is a recoverable error, effecting just a single file that failed to be backed up because it was being modified during the backup.  See http://rdiff-backup.stanford.edu/error_policy.html for more info.  Usually no action needs to be taken, since all other files were backed up correctly and this single file will probably be backed up successfully during the next backup.
-* TODO: schedule restore drills to verify integrity of backups
 
 ### Backups - Sample Adding An Additional Filesystem to Be Backed Up
+
+### Backups - FAQ
+
+* Common Errors
+    * "UpdateError" - this is a recoverable error, effecting just a single file that failed to be backed up because it was being modified during the backup.  See http://rdiff-backup.stanford.edu/error_policy.html for more info.  Usually no action needs to be taken, since all other files were backed up correctly and this single file will probably be backed up successfully during the next backup.
+
+### Backups - Open Issues
+
+https://github.com/BradnerLab/SystemAdmin/issues?labels=backup&page=1&state=open
 
 ## Misc.
 * some apt-get installed software on TOD (this isn't intended to be a complete list)
