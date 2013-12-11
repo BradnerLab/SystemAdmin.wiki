@@ -72,10 +72,69 @@ root@tod:~# mv /etc/cron.daily/automysqlbackup gunk/
 
 ### Backups - Sample Adding An Additional Filesystem to Be Backed Up
 
+Note that this example shows how to add an additional filesystem to be backed up.  The current scheme is to have an individual job for each filesystem, so that the backups may occur simultaneously.  If you are adding just an additional directory to be backed up on a file system already being backed up, you can just edit the already existing backup job for that filesystem instead of adding a new job.
+
+1. Log into [Jenkins](http://tod.dfci.harvard.edu/jenkins) as the bradneradmin user
+2. Click the "New Job" button in the top left corner of the Jenkins Dashboard
+![NewJob](http://jdimatteo.github.io/images/NewJob.png)
+3. Select "Copy existing Job", enter an individual backup job in the "Copy existing Job" field, and specify a name (ideally following the same convention of the other jobs, starting with "Backup_TOD_" followed by the file system), and click "OK"
+![CreateNewJob](http://jdimatteo.github.io/images/CreateNewJob.png)
+4. The configuration page will open.  Scroll down to the "Build Triggers" section, select "Build after other projects are built" and enter "Backup_TOD".  (The [Backup_TOD](http://tod.dfci.harvard.edu/jenkins/job/Backup_TOD/) job just triggers the individual backup jobs and this allows your new job to run automatically on the full backup TOD schedule, currently roughly every 48 hours.)
+![BuildTriggers](http://jdimatteo.github.io/images/BuildTriggers.png)
+5. Scroll to the "Build" section, and replace the command to run the actual backup script (e.g. changing "sudo /root/backup-scripts/backup-ark.sh" to "sudo /root/backup-scripts/backup-grail.sh".  This script needs to be manually created on TOD and the jenkins user needs to be given explicit permission to run them as root, e.g.
+```none
+jdm@tod:~$ sudo bash
+[sudo] password for jdm:
+root@tod:~# cat /root/backup-scripts/backup-ark.sh
+#!/bin/bash
+
+rdiff-backup --backup-mode --exclude-other-filesystems /ark/ /crusader/backup/rdiff-backup/ark      
+root@tod:~# cp /root/backup-scripts/backup-ark.sh /root/backup-scripts/backup-grail.sh
+root@tod:~# vim /root/backup-scripts/backup-grail.sh
+root@tod:~# cat /root/backup-scripts/backup-grail.sh
+#!/bin/bash
+
+rdiff-backup --backup-mode --exclude-other-filesystems /grail/ /crusader/backup/rdiff-backup/grail
+root@tod:~# cp /etc/sudoers Gunk/
+root@tod:~# visudo # adding backup-grail.sh to BACKUPS list
+root@tod:~# diff --context=6 Gunk/sudoers /etc/sudoers
+*** Gunk/sudoers        2013-12-10 21:19:20.195641184 -0500
+--- /etc/sudoers        2013-12-10 21:19:46.519642748 -0500
+***************
+*** 17,28 ****
+--- 17,29 ----
+  # Cmnd alias specification
+  Cmnd_Alias    BACKUPS = /root/backup-scripts/backup-ark.sh,             \
+                          /root/backup-scripts/backup-raider.sh,          \
+                          /root/backup-scripts/backup-d0-0-bradnerlab.sh, \
+                          /root/backup-scripts/backup-ifs-bradner.sh,     \
+                          /root/backup-scripts/backup-root-directory.sh,  \
++                         /root/backup-scripts/backup-grail.sh,           \
+                          /usr/sbin/automysqlbackup ""
+  
+  # User privilege specification
+  root  ALL=(ALL:ALL) ALL
+  jdm     ALL=(ALL) ALL
+  jenkins ALL=NOPASSWD: BACKUPS 
+root@tod:~# 
+```
+6. Note that the "Copy existing Job" already filled in a "Post-build Action" of emailing system administrators if the backup job script returns a non-zero error code
+![PostBuildAction](http://jdimatteo.github.io/images/PostBuildAction.png)
+7. Click the "Save" button on the bottom of the page to save the new backup job
+![Save](http://jdimatteo.github.io/images/Save.png)
+8. Click the "Build Now" button on Jenkins to manually run the backup job to verify it runs without error.
+![Save](http://jdimatteo.github.io/images/Save.png)
+9. Review the Jenkins "Console Output" and check the backup directory to verify things look right
+10. Note that the job will now automatically run in the future whenever "Backup_TOD" runs
+
 ### Backups - FAQ
 
-* Common Errors
-    * "UpdateError" - this is a recoverable error, effecting just a single file that failed to be backed up because it was being modified during the backup.  See http://rdiff-backup.stanford.edu/error_policy.html for more info.  Usually no action needs to be taken, since all other files were backed up correctly and this single file will probably be backed up successfully during the next backup.
+* I got an email that a backup failed with a "UpdateError" -- what does that mean and do I need to do anything about it?
+    *  This is a recoverable error, effecting just a single file that failed to be backed up because it was being modified during the backup.  See http://rdiff-backup.stanford.edu/error_policy.html for more info.  Usually no action needs to be taken, since all other files were backed up correctly and this single file will probably be backed up successfully during the next backup.
+* How do I disable or delete a backup job?
+    * To disable, log into [Jenkins](http://tod.dfci.harvard.edu/jenkins) as the bradneradmin user, select the backup job you'd like to disable, and click the "Disable Project" button on the right, e.g.
+![DisableOrDelete](http://jdimatteo.github.io/images/DisableOrDelete.png)
+    * To delete, log click the "Delete Project" button on the left instead.  You can't undelete a Jenkins job, so you may want to just disable a job instead of deleting it.  If you do delete the job, you might want to also delete any associated backup scripts on TOD in /root/backup-scripts/ and remove the special sudo privileges given to Jenkins to run any deleted scripts.
 
 ### Backups - Open Issues
 
