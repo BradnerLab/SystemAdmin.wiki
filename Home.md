@@ -73,7 +73,7 @@ root@tod:~# mv /etc/cron.daily/automysqlbackup gunk/
 
 ### Backups - Sample Restore
 
-I just restored the 131015_tophat.sh file to tmp by doing the following:
+I restored the 131015_tophat.sh file to tmp by doing the following:
 
 ```none
 bradneradmin@tod:~$ sudo rdiff-backup -r  2013-10-29 /crusader/backup/rdiff-backup/mnt/d0-0/share/bradnerlab/src/cl512/reef/131015_tophat.sh /tmp/131015_tophat.sh
