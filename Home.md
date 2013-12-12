@@ -133,7 +133,7 @@ root@tod:~#
 ### Backups - FAQ
 
 * I got an error "Fatal Error: It appears that a previous rdiff-backup session with process" while trying to restore a file
-    * You have two options: wait for the backup to complete or just use a plain cp command to restore from backup (instead of rdiff-backup -r).  You can also kill the backup process, but that may cause the backup to be left in an intermediate state, requiring the use of "--check-destination-dir", which may be a lengthy process -- see [the rdiff-backup error policy](http://www.nongnu.org/rdiff-backup/error_policy.html) for more info.  Generally, do NOT use the --force option.
+    * You have two options: wait for the backup to complete or just use a plain cp command to restore from backup (instead of rdiff-backup -r).  You can also kill the backup process, but that may cause the backup to be left in an intermediate state, requiring the use of "--check-destination-dir", which may be a lengthy process (e.g. 15 minutes) -- see [the rdiff-backup error policy](http://www.nongnu.org/rdiff-backup/error_policy.html) for more info.  Generally, do NOT use the --force option.
 * I got an email that a backup failed with a "UpdateError" -- what does that mean and do I need to do anything about it?
     *  This is a recoverable error, effecting just a single file that failed to be backed up because it was being modified during the backup.  See http://rdiff-backup.stanford.edu/error_policy.html for more info.  Usually no action needs to be taken, since all other files were backed up correctly and this single file will probably be backed up successfully during the next backup.
 * How do I disable or delete a backup job?
