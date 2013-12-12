@@ -71,6 +71,40 @@ root@tod:~# mv /etc/cron.daily/automysqlbackup gunk/
 * the actual commands to do the backups are in scripts in /root/backup-scripts, which the Jenkins user has sudo access to 
 * note that Charles suggested that /crusader has good physical security, so this should be secure enough without encryption
 
+### Backups - Sample Restore
+
+I just restored the 131015_tophat.sh file to tmp by doing the following:
+
+```none
+bradneradmin@tod:~$ sudo rdiff-backup -r  2013-10-29 /crusader/backup/rdiff-backup/mnt/d0-0/share/bradnerlab/src/cl512/reef/131015_tophat.sh /tmp/131015_tophat.sh
+Warning: Access Control List file not found
+bradneradmin@tod:~$ 
+```
+You can see a list of the backups available with the -l argument, e.g.
+
+```none
+bradneradmin@tod:~$ sudo rdiff-backup -l /crusader/backup/rdiff-backup/mnt/d0-0/share/bradnerlab/src/cl512/reef/131015_tophat.sh
+Found 2 increments:
+    131015_tophat.sh.2013-10-12T03:01:21-04:00.missing   Sat Oct 12 03:01:21 2013
+    131015_tophat.sh.2013-10-29T03:01:45-04:00.diff.gz   Tue Oct 29 03:01:45 2013
+Current mirror: Sat Dec  7 03:00:42 2013
+bradneradmin@tod:~$ 
+```
+
+(I'm not sure exactly what the .missing means, but it seems to indicate that the file did not exist during the October 12th backup.)
+
+You can restore a whole directory using the same syntax (specifying a directory name instead of a file name), e.g. the following shows me restoring a directory named secret_dir:
+
+```none
+bradneradmin@tod:~$ sudo rdiff-backup -r 2013-12-10 /crusader/backup/rdiff-backup/ark/home/jdm/secret_dir /tmp/secret_dir
+bradneradmin@tod:~$ sudo ls -lh /tmp/secret_dir
+total 0
+-rw-rw-r-- 1 jdm jdm 0 Oct 21 19:12 a
+bradneradmin@tod:~$ 
+```
+
+See more info at http://rdiff-backup.nongnu.org/docs.html
+
 ### Backups - Sample Adding An Additional Filesystem to Be Backed Up
 
 Note that this example shows how to add an additional filesystem to be backed up.  The current scheme is to have an individual job for each filesystem, so that the backups may occur simultaneously.  If you are adding just an additional directory to be backed up on a file system already being backed up, you can just edit the already existing backup job for that filesystem instead of adding a new job.
