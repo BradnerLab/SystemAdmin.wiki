@@ -159,7 +159,6 @@ root@tod:~#
 7. Click the "Save" button on the bottom of the page to save the new backup job
 ![Save](http://jdimatteo.github.io/images/Save.png)
 8. Click the "Build Now" button on Jenkins to manually run the backup job to verify it runs without error.
-![Save](http://jdimatteo.github.io/images/BuildNow.png)
 9. Review the Jenkins "Console Output" and check the backup directory to verify things look right
 10. Note that the job will now automatically run in the future whenever "Backup_TOD" runs
 11. Add a row to the [Backups - Overview](https://github.com/BradnerLab/SystemAdmin/wiki#backups---overview) table on this wiki to document the backup
