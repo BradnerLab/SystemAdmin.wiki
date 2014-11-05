@@ -166,6 +166,8 @@ root@tod:~#
 
 ### Backups - FAQ
 
+* A backup failed and now I keep getting an error while "regressing destination"
+    * See http://www.nongnu.org/rdiff-backup/FAQ.html#regress_failure , which was successfully used to recover with https://github.com/BradnerLab/pipeline/issues/41
 * I got an error "Fatal Error: It appears that a previous rdiff-backup session with process" while trying to restore a file
     * You have two options: wait for the backup to complete or just use a plain cp command to restore from backup (instead of rdiff-backup -r).  You can also kill the backup process, but that may cause the backup to be left in an intermediate state, requiring the use of "--check-destination-dir", which may be a lengthy process (e.g. 15 minutes) -- see [the rdiff-backup error policy](http://www.nongnu.org/rdiff-backup/error_policy.html) for more info.  Generally, do NOT use the --force option.
 * I got an email that a backup failed with a "UpdateError" -- what does that mean and do I need to do anything about it?
