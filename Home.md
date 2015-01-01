@@ -31,7 +31,7 @@
 | /ark | /crusader/backup/rdiff-backup/ark/ |
 | ~~/mnt/d0-0/share/bradnerlab/~~ | ~~/crusader/backup/rdiff-backup/mnt/d0-0/share/bradnerlab/~~ (disabled) |
 | ~~/ifs/labs/bradner/~~ | ~~/crusader/backup/rdiff-backup/ifs/labs/bradner/~~ (disabled) |
-| /grail | | /crusader/backup/rdiff-backup/grail |
+| /grail | | /mnt/bradner/data/backup/rdiff-backup/grail |
 | / --exclude /proc --exclude /sys --exclude /tmp --exclude /media --exclude /ark --exclude /raider --exclude /mnt --exclude /ifs --exclude /crusader | /crusader/backup/rdiff-backup/root_directory/ |
 
 * above file paths backed up with rdiff-backup
