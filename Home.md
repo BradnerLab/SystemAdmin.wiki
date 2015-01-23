@@ -22,22 +22,23 @@
 
 ### Backups - Overview
 
-* summary: roughly every 48 hours rdiff-backup incremental backups to /crusader and /mnt/bradner/data
+* summary: roughly every 48 hours rdiff-backup incremental backups to /mnt/bradner/data
     * starts 3 AM every Tuesday, Thursday, and Saturday, run by Jenkins: http://tod.dfci.harvard.edu/jenkins/job/Backup_TOD/ (only viewable by the bradneradmin Jenkins user)
     * error emails sent to bradnerlab-systemadmin@googlegroups.com
 
 | TOD Path | Backup Path |
 | --- | --- |
-| /ark | /crusader/backup/rdiff-backup/ark/ |
+| /ark | /mnt/bradner/data/backup/rdiff-backup/ark/ |
 | ~~/mnt/d0-0/share/bradnerlab/~~ | ~~/crusader/backup/rdiff-backup/mnt/d0-0/share/bradnerlab/~~ (disabled) |
 | ~~/ifs/labs/bradner/~~ | ~~/crusader/backup/rdiff-backup/ifs/labs/bradner/~~ (disabled) |
 | /grail/bam, /grail/projects, /grail/TONY | /mnt/bradner/data/backup/rdiff-backup/grail |
-| / | /crusader/backup/rdiff-backup/root_directory/ |
+| / | /mnt/bradner/data/backup/rdiff-backup/root_directory/ |
 
 * above file paths backed up with rdiff-backup
     * background: http://www.backupcentral.com/wiki/index.php/Rdiff-backup
+* note that all backups used to be on crusader, so many older examples reference that
 * mysql backup with automysqlbackup
-    * backups up all mysql databases (as listed by "SHOW DATABASES") to **/crusader/backup/automysqlbackup/**
+    * backups up all mysql databases (as listed by "SHOW DATABASES") to **/mnt/bradner/data/backup/automysqlbackup/**
     * example restore commands
         1. copy backup to server that we want to restore to (can be TOD, but note that it will overwrite any tables being restored)
 ```none
@@ -69,7 +70,6 @@ root@tod:~# diff gunk/automysqlbackup /etc/default/automysqlbackup
 root@tod:~# mv /etc/cron.daily/automysqlbackup gunk/
 ```
 * the actual commands to do the backups are in scripts in /root/backup-scripts, which the Jenkins user has sudo access to 
-* note that Charles suggested that /crusader has good physical security, so this should be secure enough without encryption
 
 ### Backups - Sample Restore
 
