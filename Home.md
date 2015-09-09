@@ -10,7 +10,7 @@
 * http://tod.dfci.harvard.edu/jenkins
     * install documented at [misc-2](https://github.com/jdimatteo/misc/issues/2)
 * tip: use for remote system admin, e.g.
-    * ssh -L 9001:tod.dfci.harvard.edu:80 harvard
+    * ssh -L 9001:tod.dfci.harvard.edu:80 jdm@rcgw1.dfci.harvard.edu
     * you can now access jenkins in a local web browser at http://localhost:9001/jenkins/
 * only the bradneradmin user currently has permission to create/configure jobs
 * the jenkins user has sudo permission to run some backup scripts in /root/backup-scripts/
