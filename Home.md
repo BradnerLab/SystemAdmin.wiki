@@ -22,9 +22,10 @@
 
 ### Backups - Overview
 
-* summary: roughly every 48 hours rdiff-backup incremental backups to /mnt/bradner/data
+* summary: roughly every 48 hours rsync copies to `/mnt/bradner/data`
     * starts 3 AM every Tuesday, Thursday, and Saturday, run by Jenkins: http://tod.dfci.harvard.edu/jenkins/job/Backup_TOD/ (only viewable by the bradneradmin Jenkins user)
     * error emails sent to bradnerlab-systemadmin@googlegroups.com
+    * `/mnt/bradner/data` is independently incrementally backed up by IT
 
 | TOD Path | Backup Path |
 | --- | --- |
@@ -34,8 +35,8 @@
 | /grail/bam, /grail/projects, /grail/TONY | /mnt/bradner/data/backup/rdiff-backup/grail |
 | / | /mnt/bradner/data/backup/rdiff-backup/root_directory/ |
 
-* above file paths backed up with rdiff-backup
-    * background: http://www.backupcentral.com/wiki/index.php/Rdiff-backup
+* backups used to use rdiff-backup, and John was concerned that renaming it might cause a huge incremental backup, so it is left misleadingly named rdiff-backup instead of rsync-backup
+* [Backup & Recovery](http://www.amazon.com/Backup-Recovery-Inexpensive-Solutions-Systems/dp/0596102461) provides an excellent concise section "Using rsync" but you can also reference the [man page](http://linux.die.net/man/1/rsync)
 * note that all backups used to be on crusader, so many older examples reference that
 * mysql backup with automysqlbackup
     * backups up all mysql databases (as listed by "SHOW DATABASES") to **/mnt/bradner/data/backup/automysqlbackup/**
@@ -71,39 +72,11 @@ root@tod:~# mv /etc/cron.daily/automysqlbackup gunk/
 ```
 * the actual commands to do the backups are in scripts in /root/backup-scripts, which the Jenkins user has sudo access to 
 
-### Backups - Sample Restore
+### Backups - Restore
 
-I restored the 131015_tophat.sh file to tmp by doing the following:
+The rsync backups to `/mnt/bradner/data/backup/rdiff-backup/` are simple snapshots.  Files can be restored using (`cp`, `cp -R`, `cp -a`)[http://unix.stackexchange.com/questions/44967/difference-between-cp-r-and-cp-a], etc.  You might consider using rsync to restore as well.
 
-```none
-bradneradmin@tod:~$ sudo rdiff-backup -r  2013-10-29 /crusader/backup/rdiff-backup/mnt/d0-0/share/bradnerlab/src/cl512/reef/131015_tophat.sh /tmp/131015_tophat.sh
-Warning: Access Control List file not found
-bradneradmin@tod:~$ 
-```
-You can see a list of the backups available with the -l argument, e.g.
-
-```none
-bradneradmin@tod:~$ sudo rdiff-backup -l /crusader/backup/rdiff-backup/mnt/d0-0/share/bradnerlab/src/cl512/reef/131015_tophat.sh
-Found 2 increments:
-    131015_tophat.sh.2013-10-12T03:01:21-04:00.missing   Sat Oct 12 03:01:21 2013
-    131015_tophat.sh.2013-10-29T03:01:45-04:00.diff.gz   Tue Oct 29 03:01:45 2013
-Current mirror: Sat Dec  7 03:00:42 2013
-bradneradmin@tod:~$ 
-```
-
-(I'm not sure exactly what the .missing means, but it seems to indicate that the file did not exist during the October 12th backup.)
-
-You can restore a whole directory using the same syntax (specifying a directory name instead of a file name), e.g. the following shows me restoring a directory named secret_dir:
-
-```none
-bradneradmin@tod:~$ sudo rdiff-backup -r 2013-12-10 /crusader/backup/rdiff-backup/ark/home/jdm/secret_dir /tmp/secret_dir
-bradneradmin@tod:~$ sudo ls -lh /tmp/secret_dir
-total 0
--rw-rw-r-- 1 jdm jdm 0 Oct 21 19:12 a
-bradneradmin@tod:~$ 
-```
-
-See more info at http://rdiff-backup.nongnu.org/docs.html
+Incremental backups will need to go through IT.
 
 ### Backups - Sample Adding An Additional Filesystem to Be Backed Up
 
@@ -165,12 +138,6 @@ root@tod:~#
 
 ### Backups - FAQ
 
-* A backup failed and now I keep getting an error while "regressing destination"
-    * See http://www.nongnu.org/rdiff-backup/FAQ.html#regress_failure , which was successfully used to recover with https://github.com/BradnerLab/pipeline/issues/41
-* I got an error "Fatal Error: It appears that a previous rdiff-backup session with process" while trying to restore a file
-    * You have two options: wait for the backup to complete or just use a plain cp command to restore from backup (instead of rdiff-backup -r).  You can also kill the backup process, but that may cause the backup to be left in an intermediate state, requiring the use of "--check-destination-dir", which may be a lengthy process (e.g. 15 minutes) -- see [the rdiff-backup error policy](http://www.nongnu.org/rdiff-backup/error_policy.html) for more info.  Generally, do NOT use the --force option.
-* I got an email that a backup failed with a "UpdateError" -- what does that mean and do I need to do anything about it?
-    *  This is a recoverable error, effecting just a single file that failed to be backed up because it was being modified during the backup.  See http://rdiff-backup.stanford.edu/error_policy.html for more info.  Usually no action needs to be taken, since all other files were backed up correctly and this single file will probably be backed up successfully during the next backup.
 * How do I disable or delete a backup job?
     * To disable, log into [Jenkins](http://tod.dfci.harvard.edu/jenkins) as the bradneradmin user, select the backup job you'd like to disable, and click the "Disable Project" button on the right, e.g.
 ![DisableOrDelete](http://jdimatteo.github.io/images/DisableOrDelete.png)
