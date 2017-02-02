@@ -23,7 +23,7 @@
 ### Backups - Overview
 
 * summary: roughly every 48 hours rsync copies to `/mnt/bradner/data`
-    * starts 3 AM every Tuesday, Thursday, and Saturday, run by Jenkins: http://tod.dfci.harvard.edu/jenkins/job/Backup_TOD/ (only viewable by the bradneradmin Jenkins user)
+    * starts 1 AM every Tuesday, Thursday, and Saturday, run by Jenkins: http://tod.dfci.harvard.edu/jenkins/job/Backup_TOD/ (only viewable by the bradneradmin Jenkins user)
     * error emails sent to bradnerlab-systemadmin@googlegroups.com
     * `/mnt/bradner/data` is independently incrementally backed up by IT
 
